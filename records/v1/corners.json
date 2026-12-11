@@ -1,0 +1,5 @@
+{
+  "clip": "cw",
+  "legs": [[1, 45], [45, 61], [63, 111], [111, 126]],
+  "note": "One-based frame numbers in video A ordered by time. The two sides of the 62/63 discontinuity use separate corner anchors. No interpolation through frame 125."
+}
