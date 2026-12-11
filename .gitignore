@@ -1,0 +1,27 @@
+# Keep original footage and generated school imagery local.
+*.mp4
+*.mov
+*.mkv
+*.insv
+*.avi
+*.jpg
+*.jpeg
+*.heic
+*.webp
+*.zip
+*.db
+*.db-*
+*.ply
+*.bin
+images/
+data/
+queries/
+map/
+result/
+results/
+_work/
+.env
+.env.*
+.venv/
+__pycache__/
+.ipynb_checkpoints/

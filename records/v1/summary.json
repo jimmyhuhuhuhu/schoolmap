@@ -1,0 +1,147 @@
+{
+  "status": "joint",
+  "input_frames": {
+    "cw": 127,
+    "ccw": 92
+  },
+  "registered": {
+    "cw": 127,
+    "ccw": 88
+  },
+  "points3D": 31249,
+  "cross_tracks": 1118,
+  "candidate_pairs": 3027,
+  "pairs_submitted_for_verification": 3027,
+  "initial_cameras": {
+    "cw": {
+      "model": "SIMPLE_RADIAL_FISHEYE",
+      "initial_focal_px": 902.4,
+      "width": 1920,
+      "height": 1080
+    },
+    "ccw": {
+      "model": "SIMPLE_RADIAL_FISHEYE",
+      "initial_focal_px": 902.4,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "components": [
+    {
+      "component": 0,
+      "joint_evidence": false,
+      "registered": {
+        "cw": 0,
+        "ccw": 2
+      },
+      "points3D": 310,
+      "cross_tracks": 0,
+      "frames_with_cross_tracks": {
+        "cw": 0,
+        "ccw": 0
+      },
+      "mean_reprojection_error_px": 0.4206325417898186
+    },
+    {
+      "component": 1,
+      "joint_evidence": false,
+      "registered": {
+        "cw": 0,
+        "ccw": 3
+      },
+      "points3D": 220,
+      "cross_tracks": 0,
+      "frames_with_cross_tracks": {
+        "cw": 0,
+        "ccw": 0
+      },
+      "mean_reprojection_error_px": 0.4318984236270522
+    },
+    {
+      "component": 2,
+      "joint_evidence": false,
+      "registered": {
+        "cw": 4,
+        "ccw": 0
+      },
+      "points3D": 193,
+      "cross_tracks": 0,
+      "frames_with_cross_tracks": {
+        "cw": 0,
+        "ccw": 0
+      },
+      "mean_reprojection_error_px": 0.7078110703229014
+    },
+    {
+      "component": 3,
+      "joint_evidence": false,
+      "registered": {
+        "cw": 0,
+        "ccw": 3
+      },
+      "points3D": 219,
+      "cross_tracks": 0,
+      "frames_with_cross_tracks": {
+        "cw": 0,
+        "ccw": 0
+      },
+      "mean_reprojection_error_px": 0.6689809000564958
+    },
+    {
+      "component": 4,
+      "joint_evidence": true,
+      "registered": {
+        "cw": 127,
+        "ccw": 88
+      },
+      "points3D": 31249,
+      "cross_tracks": 1118,
+      "frames_with_cross_tracks": {
+        "cw": 73,
+        "ccw": 63
+      },
+      "mean_reprojection_error_px": 1.003401710872701
+    }
+  ],
+  "coordinate_unit": "arbitrary SfM units",
+  "joint_criteria": ">=3 registered frames per clip; >=20 shared tracks over >=2 frames of each clip",
+  "component": 4,
+  "joint_evidence": true,
+  "frames_with_cross_tracks": {
+    "cw": 73,
+    "ccw": 63
+  },
+  "mean_reprojection_error_px": 1.003401710872701,
+  "fitted_cameras": {
+    "1": {
+      "model": "SIMPLE_RADIAL_FISHEYE",
+      "params": [
+        773.2158299573331,
+        960.0,
+        540.0,
+        0.35711153386109323
+      ]
+    },
+    "2": {
+      "model": "SIMPLE_RADIAL_FISHEYE",
+      "params": [
+        841.3464713190205,
+        960.0,
+        540.0,
+        0.3916399913168807
+      ]
+    }
+  },
+  "longest_unregistered_run": {
+    "ccw": {
+      "frames": 3,
+      "first_s": 12.08333,
+      "last_s": 13.75
+    },
+    "cw": {
+      "frames": 0,
+      "first_s": null,
+      "last_s": null
+    }
+  }
+}
