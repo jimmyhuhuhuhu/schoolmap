@@ -1,0 +1,12 @@
+case,time_s,nearest_grid_s,control,accepted,matches,inliers,inlier_ratio,hull_fraction,reason,seconds,bracket_supported
+A01,19.5833,0.8333,False,True,696,449,0.6451,0.4419,accepted,2.2702,True
+A02,44.5833,0.8333,False,True,748,546,0.7299,0.333,accepted,1.8897,True
+A03,79.5833,0.8333,False,True,577,396,0.6863,0.2432,accepted,1.6716,True
+A04,108.3333,0.8333,False,True,482,284,0.5892,0.3098,accepted,1.764,True
+A05,142.2917,1.0417,False,True,448,278,0.6205,0.219,accepted,1.0713,True
+B01,11.25,0.8333,False,False,224,40,0.1786,0.0069,weak_geometry,3.1298,False
+B02,33.5417,1.0417,False,True,392,171,0.4362,0.1552,accepted,2.6695,True
+B03,56.0417,1.0417,False,True,529,313,0.5917,0.2269,accepted,1.3244,True
+B04,78.75,0.8333,False,True,377,174,0.4615,0.169,accepted,1.8904,True
+B05,104.5833,0.8333,False,True,544,310,0.5699,0.2482,accepted,2.2347,True
+blank,,,True,False,0,0,0.0,0.0,too_few_features,0.5809,

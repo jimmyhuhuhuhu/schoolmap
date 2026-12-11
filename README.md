@@ -16,6 +16,12 @@
 
 [閱讀原型驗證紀錄](docs/experiment-01.md) · [查看逐格檢查表](records/v1/continuity.csv) · [查看俯視圖](records/v1/plan.png)
 
+## 預留影格定位測試
+
+同兩支影片另取 10 張未用於建圖的影格，9 張通過幾何檢查並回傳相對 XYZ。1 張實拍影格因特徵過度集中而被拒絕，空白對照圖也被拒絕。10 張實拍影格的處理時間中位數為 1.89 秒。拍攝環境相同且未量測座標，仍需另拍照片驗證實際誤差。
+
+[定位測試方法與限制](docs/experiment-02.md) · [逐張測試數據](records/v1/localization.csv)
+
 ## 如何執行
 
 1. 在 [Colab 開啟影片建圖筆記本](https://colab.research.google.com/github/jimmyhuhuhuhu/schoolmap/blob/main/notebooks/ZERO-BEACON-Video-Colab.ipynb)。使用有權處理的兩段影片，先核對畫面方向、投影和鏡頭格式，再執行抽幀及建圖。
