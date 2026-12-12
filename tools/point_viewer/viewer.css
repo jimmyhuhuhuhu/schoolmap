@@ -1,0 +1,32 @@
+:root{color-scheme:light;--ink:#173130;--muted:#50635e;--line:#d5dfd9;--accent:#17634f;--scene:#111f28;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft JhengHei",sans-serif}
+main{max-width:1500px;margin:auto;padding:clamp(16px,3vw,42px)}
+header{margin:0 0 18px}.project{font:600 12px/1.6 var(--mono);letter-spacing:.11em;color:var(--accent)}
+h1{font-size:clamp(26px,3.3vw,42px);letter-spacing:-.035em;line-height:1.23;margin:5px 0 0}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,300px);gap:16px;align-items:stretch}
+.viewport,aside{overflow:hidden;border:1px solid var(--line);border-radius:12px}
+.viewport{background:var(--scene);color:#e1ede9;display:flex;flex-direction:column}
+.viewport-head,.viewport-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;gap:10px;background:#172831}
+.viewport-head{border-bottom:1px solid #2c3e45}.viewport-foot{border-top:1px solid #2c3e45;font-size:12px;color:#bbccc9}
+button,input{font:inherit}button{cursor:pointer;border:1px solid #b6c7be;border-radius:6px;color:var(--ink);background:#fff;padding:7px 12px;line-height:1.4}
+button:hover{background:#e8f1eb}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #e6a14e;outline-offset:-2px}button:disabled{opacity:.44;cursor:default}
+.switch,.views,.actions,.search{display:flex;gap:5px}.switch button,.views button,.zoom button{font-size:13px;background:transparent;border-color:#496067;color:#dfebe7}
+.switch button[aria-pressed=true]{background:#c6e7d6;color:#163b30;border-color:#c6e7d6;font-weight:650}
+.views button:hover,.zoom button:hover,.switch button[aria-pressed=false]:hover{background:#2c4449}
+.count{color:#c4d5d0;font:13px var(--mono);white-space:nowrap}
+.scene{position:relative;flex:1;min-height:435px;height:clamp(435px,62vh,740px)}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.zoom{position:absolute;bottom:11px;right:12px;display:flex;gap:4px}.zoom button{min-width:34px;background:#162932d9;font-size:17px;padding:3px 7px}
+aside{display:flex;flex-direction:column;background:#fff;padding:20px}.search{margin-top:8px}.search input{min-width:0;flex:1;border:1px solid #aebfb6;border-radius:6px;padding:7px 9px}
+label,h2{font-size:14px;font-weight:650}h2{margin:0 0 8px}.search button{background:var(--accent);color:#fff;border-color:var(--accent)}
+.inspector{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.point-name{display:flex;align-items:center;gap:10px}.point-name i{width:10px;height:10px;border-radius:50%;background:#ffb856;border:1px solid #8d682f}
+#selected-id{font:600 clamp(16px,1.9vw,26px)/1.4 var(--mono);overflow-wrap:anywhere}.frame-caption{font-size:13px;margin:6px 0;color:var(--muted)}
+dl{margin:0}.coordinates{margin:13px 0 15px}.coordinates div,.metadata div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.coordinates div{padding:6px 0;border-bottom:1px solid #e5ebe5}.coordinates dt,.coordinates dd{font:17px var(--mono)}.coordinates dt{color:#37745f}.coordinates dd{margin:0;color:#1b3630}
+.metadata{margin-top:18px}.metadata div{font-size:13px;padding:3px 0}.metadata dt,.note{color:var(--muted)}.metadata dd{margin:0;font-variant-numeric:tabular-nums}
+.actions button{font-size:13px}.note{font-size:13px;margin:12px 2px}#message{color:#335f4e;font-size:13px;margin:auto 0 0;padding-top:14px;min-height:38px;overflow-wrap:anywhere}
+@media(max-width:830px){.workspace{grid-template-columns:minmax(0,1fr) 245px;gap:10px}aside{padding:15px}.viewport-head,.viewport-foot{padding:9px}.viewport-foot{flex-wrap:wrap}}
+@media(max-width:680px){.workspace{grid-template-columns:1fr}.scene{min-height:290px;height:50vh}.viewport-foot{justify-content:flex-start}.viewport-foot span{margin-left:auto}aside{padding:17px}.inspector{margin-top:14px;padding-top:12px}.count{font-size:12px}}
+@media(max-width:410px){main{padding:12px}.viewport-foot span{display:none}}

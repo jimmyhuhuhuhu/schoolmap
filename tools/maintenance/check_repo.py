@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 LOCAL_EXTENSIONS = set(".mp4 .mov .mkv .insv .avi .webm .m4v .mts .m2ts .jpg .jpeg .heic .heif .webp "
                        ".zip .bundle .db .sqlite .sqlite3 .ply .bin .npz .npy".split())
 LOCAL_DIRS = set("images data queries map result results aligned test-frames _work .venv __pycache__ .ipynb_checkpoints".split())
-LOCAL_FILES = {"zero-beacon-school-3d.html", "preview.html"}
+LOCAL_FILES = {"zero-beacon-school-3d.html", "zero-beacon-feature-points.html", "preview.html"}
 DEST = r'(?:<([^>]+)>|((?:[^()\s<>]|\([^()\s<>]*\))+))'
 INLINE_LINK = re.compile(r'\]\(\s*' + DEST + r'(?:\s+["\'][^\n]*?["\'])?\s*\)')
 REFERENCE = re.compile(r'^ {0,3}\[[^\]]+\]:\s*' + DEST)

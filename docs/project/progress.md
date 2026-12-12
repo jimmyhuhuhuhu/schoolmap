@@ -12,6 +12,7 @@
 | 02 · 單張定位與拒絕 | 10 張同影片預留影格有 9 張回傳相對 XYZ，1 張因幾何支持不足被拒絕。另測 1 張純灰圖也被拒絕。實拍影格中 9 / 10 張在 3 秒內完成，最慢 3.13 秒。 | [測試條件與計時範圍](../experiments/02-held-out-localization.md) · [逐張結果](../../records/v1/localization.csv) · [提交 7e3ef24](https://github.com/jimmyhuhuhuhu/schoolmap/commit/7e3ef244d27431b60e83b49099627a7c4b284121) |
 | 03 · 走廊幾何複查 | 找到雙圈路徑漂移。依現場已知的四個轉角，對齊影片 A 的 124 個相機位置與 10,569 個特徵點。原始及對齊模型均保留，可在本機 3D 檔切換。 | [選點與限制](../experiments/03-rectangular-loop.md) · [前後比較](../../records/v1/rectangular-fit.png) · [提交 642ce82](https://github.com/jimmyhuhuhuhu/schoolmap/commit/642ce826f394527b346266dcdf87769bf8411b3e) |
 | 04 · 專案交接 | 首頁連到進度表，實驗、操作指南、結果與工具分開存放，並建立每個節點的上傳與核對流程。 | [首頁導覽](../../README.md) · [維護方式](../../CONTRIBUTING.md) |
+| 04a · 逐點檢視 | 完成離線 3D 特徵點檢視器。可點選、搜尋與複製相對 XYZ，並用相同點號比對 31,249 個原始點中的 10,569 個對齊點。 | [檢視器操作](../guides/feature-points.md) · [程式](../../tools/point_viewer/) |
 
 另已準備影片建圖和 HLoc 照片定位兩份[筆記本](../../notebooks/)。HLoc 照片流程已在本機合成資料跑通，校園實拍的定位數據目前來自 SIFT 與 PyCOLMAP。
 

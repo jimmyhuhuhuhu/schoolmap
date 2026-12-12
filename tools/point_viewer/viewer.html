@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>特徵點 3D 檢視器 · ZERO-BEACON</title>
+  <style>__VIEWER_CSS__</style>
+</head>
+<body>
+<main>
+  <header><div class="project">PROJECT ZERO-BEACON</div><h1>特徵點 3D 檢視器</h1></header>
+  <div class="workspace">
+    <section class="viewport" aria-label="三維點雲">
+      <div class="viewport-head">
+        <div class="switch" role="group" aria-label="選擇座標系">
+          <button id="frame-raw" aria-pressed="true">原始模型</button>
+          <button id="frame-aligned" aria-pressed="false">長方形對齊</button>
+        </div>
+        <span class="count" id="point-count"></span>
+      </div>
+      <div class="scene">
+        <canvas id="plot" tabindex="0" aria-label="三維點雲。方向鍵旋轉，加減鍵縮放，也可以用旁邊的點號欄查詢。"></canvas>
+        <div class="zoom" aria-label="縮放">
+          <button id="zoom-in" aria-label="放大">＋</button><button id="zoom-out" aria-label="縮小">−</button>
+        </div>
+      </div>
+      <div class="viewport-foot"><div class="views" role="group" aria-label="視角">
+        <button id="view-orbit" title="恢復初始斜視">斜視</button><button id="view-top">俯視</button><button id="view-all">顯示全點</button>
+      </div><span>拖曳旋轉 · 滾輪縮放 · 點選讀值</span></div>
+    </section>
+    <aside>
+      <form id="search-form"><label for="point-id">依 COLMAP 點號查詢</label>
+        <div class="search"><input id="point-id" type="text" inputmode="numeric" pattern="[0-9 ]+" autocomplete="off" placeholder="輸入點號"><button type="submit">查詢</button></div>
+      </form>
+      <section class="inspector" aria-labelledby="inspector-title">
+        <h2 id="inspector-title">已選特徵點</h2>
+        <div class="point-name"><i></i><strong id="selected-id"></strong></div>
+        <p class="frame-caption" id="coord-frame"></p>
+        <dl class="coordinates"><div><dt>X</dt><dd id="coord-x"></dd></div><div><dt>Y</dt><dd id="coord-y"></dd></div><div><dt>Z</dt><dd id="coord-z"></dd></div></dl>
+        <div class="actions"><button id="focus-point">聚焦此點</button><button id="copy-point">複製 XYZ</button></div>
+        <dl class="metadata"><div><dt>觀測次數</dt><dd id="observations"></dd></div><div><dt>重投影誤差</dt><dd id="error"></dd></div><div><dt>對齊路段</dt><dd id="leg"></dd></div></dl>
+      </section>
+      <p id="message" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  <p class="note">XYZ 使用模型相對單位。原始模型保留 COLMAP 座標，長方形對齊版使用四段走廊各自轉換後的座標。</p>
+  <noscript>請開啟瀏覽器的 JavaScript 以檢視點雲。</noscript>
+</main>
+<script id="point-data" type="application/json">__POINT_PAYLOAD__</script>
+<script>__VIEWER_JS__</script>
+</body></html>

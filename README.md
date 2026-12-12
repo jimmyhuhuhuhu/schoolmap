@@ -13,6 +13,7 @@
 | [兩圈影片建圖](docs/experiments/01-video-mapping.md) | 219 張建圖影格中有 215 張估出相機位置，重建出 31,249 個三維特徵點。98.2% 是建圖影格註冊率。 |
 | [單張影像定位](docs/experiments/02-held-out-localization.md) | 同一趟拍攝中預留的 10 張影格，有 9 張回傳 XYZ。這 10 張的處理時間中位數為 1.89 秒。另測 1 張純灰圖，系統拒絕定位。 |
 | [環狀走廊對齊](docs/experiments/03-rectangular-loop.md) | 原始兩條長邊偏離平行約 20°。依已知長方形配置對齊影片 A 的四段路徑，保留原始雙圈模型供比對。 |
+| [3D 特徵點檢視器](docs/guides/feature-points.md) | 在本機點選或依 COLMAP 點號搜尋，查看原始或對齊座標系中的 X、Y、Z、觀測次數與重投影誤差。 |
 
 ![上圖是依現場形狀分段對齊的結果，下圖保留原始路徑](records/v1/rectangular-fit.png)
 
