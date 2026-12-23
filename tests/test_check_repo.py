@@ -31,6 +31,10 @@ class CheckIndexTests(unittest.TestCase):
         git(self.repo, "add", "README.md")
         self.assertIn("absent.md", " ".join(check_index(self.repo)[1]))
 
+    def test_different_archive_at_release_path_is_rejected(self):
+        self.stage("records/v2/ZERO-BEACON-V2-Map.zip", "unreviewed")
+        self.assertIn("belongs in the local project data", " ".join(check_index(self.repo)[1]))
+
     def test_public_data_checks(self):
         self.stage("docs/README.md", "![missing](missing.png)\n")
         self.stage("private.NPZ", "")
