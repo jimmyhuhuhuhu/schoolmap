@@ -1,0 +1,43 @@
+{
+  "min_num_matches": 13,
+  "min_model_size": 8,
+  "num_threads": 4,
+  "random_seed": 54,
+  "multiple_models": false,
+  "max_num_models": 8,
+  "ba_refine_extra_params": true,
+  "ba_refine_focal_length": true,
+  "ba_refine_principal_point": false,
+  "ba_local_max_num_iterations": 12,
+  "ba_local_max_refinements": 1,
+  "ba_local_function_tolerance": 0.0001,
+  "ba_global_max_num_iterations": 22,
+  "ba_global_max_refinements": 2,
+  "ba_global_function_tolerance": 1e-05,
+  "ba_global_frames_ratio": 1.7,
+  "ba_global_points_ratio": 1.8,
+  "ba_min_num_residuals_for_cpu_multi_threading": 10000,
+  "min_focal_length_ratio": 0.31,
+  "max_focal_length_ratio": 0.85,
+  "max_extra_param": 0.22,
+  "mapper": {
+    "init_min_num_inliers": 55,
+    "init_min_tri_angle": 5.0,
+    "abs_pose_min_num_inliers": 11,
+    "abs_pose_min_inlier_ratio": 0.16,
+    "abs_pose_max_error": 4.0,
+    "ba_local_num_images": 5,
+    "filter_max_reproj_error": 2.6,
+    "ba_global_ignore_redundant_points3D": false,
+    "max_reg_trials": 4
+  },
+  "snapshot_path": "run3/snapshots",
+  "snapshot_frames_freq": 80,
+  "triangulation": {
+    "ignore_two_view_tracks": true,
+    "create_max_angle_error": 2.0,
+    "continue_max_angle_error": 2.0,
+    "merge_max_reproj_error": 2.8,
+    "complete_max_reproj_error": 2.8
+  }
+}
