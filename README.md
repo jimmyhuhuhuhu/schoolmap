@@ -2,11 +2,21 @@
 
 用走廊本身的視覺特徵估計相機位置，無須增設定位基地台。
 
-**目前在學習單 2-4-2 原型驗證階段。** 兩圈影片已建成三維地圖，預留影格可以回傳相對 XYZ。下一個實驗節點是現場量測與公尺座標校正。能否定位在 **1 公尺內**，仍待獨立拍攝的照片驗證。
+**學習單 2-4-2 · 原型驗證**　四圈影片的 629 張建圖影格已全部拼進同一張地圖，共 41,415 個三維點。以走廊中心線長邊 36.75 公尺換算比例。能否在現場定位到 1 公尺內，仍待獨立照片和實測座標驗證。
+
+## V2 四圈走廊地圖
+
+**[下載完整地圖包（約 15 MB）](https://github.com/jimmyhuhuhuhu/schoolmap/raw/refs/heads/main/records/v2/ZERO-BEACON-V2-Map.zip)** · [實驗數據與操作](records/v2/) · [建圖程式](tools/v2/) · [V2 筆記本](notebooks/v2/)
+
+解壓後用瀏覽器開啟 `ZERO-BEACON-3D.html`，即可旋轉、縮放或切換四圈路徑。壓縮檔也包含 COLMAP 模型、PLY 點雲、定位特徵和單張影像定位程式。
+
+[![四圈走廊相機軌跡，灰點為三維特徵，虛線為實測參考框](records/v2/ZERO-BEACON-Plan.png)](records/v2/ZERO-BEACON-Plan.png)
+
+[初次建圖](records/v2/ZERO-BEACON-Video-QC.md)取出 474 張影格，最大模型只註冊了 336 張。補抽 155 張並重新配對後，四圈軌跡連成同一張圖。從同批影片另取 12 張預留影格，全部通過定位檢查。詳見[四圈實驗與誤差分析](docs/experiments/04-four-laps.md)。
 
 **[目前進度與下一步](docs/project/progress.md)**　·　[現場量測指南](docs/guides/field-measurement.md)　·　[節點上傳方式](CONTRIBUTING.md)
 
-## 已經做到什麼
+## V1 雙圈實驗
 
 | 成果 | 目前證據 |
 | --- | --- |
@@ -39,4 +49,4 @@
 
 - **用實拍照片驗證 HLoc**。先按[指南](docs/guides/field-measurement.md)準備建圖照、校正座標與獨立測試照，再開啟 [Colab 照片定位筆記本](https://colab.research.google.com/github/jimmyhuhuhuhu/schoolmap/blob/main/notebooks/ZERO-BEACON-Colab.ipynb)。這條流程會從照片另建地圖。影片實驗的 9 / 10 來自 SIFT 與 PyCOLMAP。
 
-公開倉庫只收錄程式、文件、可公開的實驗摘要和示意圖。原始影片、實拍影格、查詢照片、特徵索引、完整模型與離線 3D 檔留在本機。
+本次公開 V2 模型、定位特徵與 3D 檢視器。原始影片、實拍影格與查詢照片留在本機。

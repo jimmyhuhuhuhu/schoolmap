@@ -37,6 +37,6 @@ git ls-remote origin refs/heads/main
 | 可在 Colab 操作的筆記本 | [notebooks/](notebooks/) |
 | 本機執行、可重現的程式 | [tools/](tools/) |
 | 上傳前的檢查工具及其測試 | [tools/maintenance/](tools/maintenance/) · [tests/](tests/) |
-| 原片、實拍照片、特徵資料庫、完整模型、完整離線檢視器 | 保存在本機公開倉庫之外。專案根目錄的 `.gitignore` 提供常用格式的防誤加設定。 |
+| 原片、實拍照片、特徵資料庫、完整模型、完整離線檢視器 | 本次公開的 [V2 地圖包與檢視器](records/v2/) 除外，其餘留在本機。專案根目錄的 `.gitignore` 提供常用格式的防誤加設定。 |
 
 已分享的舊實驗連結保留入口，內容只在新位置維護。每次節點回報說明這次完成什麼、怎麼驗證，以及接下來先做什麼。
