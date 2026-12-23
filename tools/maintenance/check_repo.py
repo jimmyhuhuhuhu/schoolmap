@@ -87,6 +87,10 @@ def check_index(repo):
     for path, oid in objects.items():
         name = path.name.lower()
         suffix = path.suffix.lower()
+        # Only the reviewed V2 package is public. Other archives stay local.
+        if (str(path) == "records/v2/ZERO-BEACON-V2-Map.zip"
+                and oid == "2d59c0b36984f6469518cfc364f4b02c5e458e65"):
+            continue
         if (suffix in LOCAL_EXTENSIONS or name in LOCAL_FILES or ".db-" in name or name == ".env" or name.startswith(".env.")
                 or LOCAL_DIRS.intersection(p.lower() for p in path.parts[:-1])):
             errors.append(f"{path} belongs in the local project data")
