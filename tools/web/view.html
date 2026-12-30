@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f8ff">
+<title>ZERO-BEACON · 校園影像定位</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142442;background:#f4f7fc;font-family:Inter,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{background:white;color:inherit;border:1px solid #dce5f1;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;font-size:14px;font-weight:650;transition:.17s}button:hover{border-color:#94b7ff;background:#f5f9ff;color:#175fe8}button:focus-visible{outline:3px solid #87b4ff;outline-offset:3px}button:active{transform:scale(.98)}button:disabled{opacity:.55;cursor:default}svg{display:block}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p,figure{margin:0}header{background:white;border-bottom:1px solid #e1e8f2}nav,main{width:min(1160px,92%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:850;font-size:19px;letter-spacing:.45px}
+.brand svg{width:38px}
+.brand span{color:#1e65ed}
+.brand b{font-family:Consolas,monospace;font-size:12px;letter-spacing:.5px;color:#2861d2;padding:4px 7px;background:#edf4ff;border-radius:6px}nav button{border:none;color:#415471;padding:9px 4px}
+.muted,small{color:#62738e}
+.intro{margin:36px 0 27px}
+.intro h1{font-size:32px;letter-spacing:.02em;line-height:1.4}
+.intro p{margin-top:8px;line-height:1.65;font-size:16px}
+.status{color:#10745f;font-size:14px;display:flex;gap:9px;align-items:center;font-weight:600}
+.status:before{content:"";width:8px;height:8px;border-radius:100%;background:#13b890;box-shadow:0 0 0 5px #d8f4ee}
+.columns{display:grid;grid-template-columns: .85fr 1.15fr;gap:22px;align-items:stretch}
+.panel{border:1px solid #e1e8f2;border-radius:22px;background:white;box-shadow:0 5px 17px #20477a06,0 2px 4px #26447503;overflow:hidden}
+.pad{padding:23px 25px}
+.top{min-height:36px}h2{font-size:19px;font-weight:700;display:flex;align-items:center;gap:9px}h2 .ic{color:#2469ed;width:22px;height:22px}
+.sub{font-size:13px;font-weight:500;color:#61738f}
+.drop{position:relative;background:linear-gradient(140deg,#f7faff,#eff5ff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:260px;border:1.5px dashed #aec8f2;border-radius:17px;margin:19px 0;cursor:pointer;overflow:hidden;flex:1}
+.drop.over,.drop:hover{background:#eaf2ff;border-color:#3379ed}
+.drop h3{font-size:18px;letter-spacing:.02em}
+.drop p{font-size:14px;color:#627590}
+.photo{display:flex;flex-direction:column}
+.art{width:210px;height:137px;margin-top:-9px}
+.buttons{display:flex;gap:12px}
+.buttons button{height:51px;flex:1;font-size:16px}
+.primary{color:#fff;background:#2066ed;border-color:#2066ed;box-shadow:0 4px 10px #2168e629}
+.primary:hover{color:#fff;background:#1657d7;border-color:#1657d7}
+.privacy{display:flex;align-items:center;justify-content:center;margin-top:16px;gap:6px;color:#667892;font-size:13px}
+.privacy .ic{width:16px;height:16px}
+.viewer{display:flex;flex-direction:column}
+.switch{padding:4px;border-radius:10px;background:#eef3fa;display:flex}
+.switch button{padding:5px 13px;border:none;font-size:13px;border-radius:7px;color:#657795;background:none}
+.switch .on{color:#165eeb;background:white;box-shadow:0 2px 5px #1c426718}
+.floorWrap{position:relative;flex:1;min-height:325px;overflow:hidden;background:radial-gradient(#bfd1eb83 .9px,transparent .95px) 0 0/16px 16px,linear-gradient(140deg,#f8fbff,#edf4fc);margin:17px 0;border:1px solid #e5edf7;border-radius:16px}#floor{position:absolute;inset:0;width:100%;height:100%;transition:.3s;pointer-events:none}
+.badge{position:absolute;top:14px;left:14px;border-radius:9px;padding:7px 10px;background:#fff;color:#2d4668;box-shadow:0 2px 8px #28457412;font-size:13px;font-weight:650}
+.badge strong{color:#2166e7;margin-right:6px}
+.tools{position:absolute;bottom:14px;right:14px;display:flex;gap:6px}
+.tools button{padding:8px;border-radius:9px;box-shadow:0 2px 6px #1831640b}
+.tools .ic{width:17px;height:17px}
+.legend{font-size:13px;position:absolute;bottom:16px;left:16px;display:flex;gap:6px;align-items:center;color:#415c82}
+.legend:before{content:"";border-top:3px dashed #4180f1;width:22px}
+.info{display:flex;gap:13px;align-items:center}
+.info>div:first-child{width:44px;height:44px;border-radius:13px;background:#eaf2ff;color:#2469ed;display:grid;place-items:center;flex:none}
+.info p{font-size:14px;margin-top:5px;color:#60728c;line-height:1.5}
+.info b{font-size:17px}
+.info button{margin-left:auto;padding:9px;white-space:nowrap}
+.warn>div:first-child{background:#fff3e5;color:#c4650b}
+.ok>div:first-child{background:#e0f6ee;color:#12825e}
+.history{margin-top:22px}
+.quiet{border:0;background:none;box-shadow:none;padding:6px;font-size:14px;color:#596b84}#records{margin-top:17px;border-top:1px solid #ecf0f6}
+.empty{display:flex;align-items:center;justify-content:center;gap:10px;color:#72839a;font-size:14px;padding:25px 0 9px}
+.record{width:100%;justify-content:flex-start;gap:15px;text-align:left;border:0;border-radius:9px;font-weight:500;padding:12px 8px}
+.record+.record{border-top:1px solid #edf2f9}
+.record img{width:54px;height:48px;object-fit:cover;border-radius:8px}
+.record small{font-size:13px;display:block;margin-top:5px}
+.record span:last-child{margin-left:auto;color:#23715e}
+.record span.bad:last-child{color:#ac550b}
+.recordName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.foot{margin:22px 0 36px;display:flex;gap:6px;justify-content:center;text-align:center;color:#60738c;font-size:13px}
+.preview{position:absolute;inset:0;background:#101e32}
+.preview img{width:100%;height:100%;object-fit:contain}
+.drop.loaded{border:0}
+.preview button{position:absolute;right:10px;top:10px;padding:7px;color:white;background:#112139bf;border:0}
+.preview .tag{position:absolute;bottom:10px;left:10px;color:white;background:#101d33ce;border-radius:8px;padding:6px 10px;font-size:13px}
+.preview.scanning:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#91f2ff;box-shadow:0 0 20px 5px #3dc8fa;animation:scan 1.6s infinite alternate ease-in-out}@keyframes scan{to{top:100%}}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}[hidden]{display:none!important}
+dialog{padding:24px;width:min(92%,480px);border:none;border-radius:20px;box-shadow:0 24px 70px #13295044;color:#172a48}dialog::backdrop{background:#0a203c80;backdrop-filter:blur(5px)}dialog p{line-height:1.75;margin:14px 0 0;color:#4f617b}dialog video{width:100%;max-height:55vh;border-radius:12px;margin:16px auto;background:#12213b}dialog .primary{width:100%;margin-top:19px}dl{margin:18px 0 0}dt,dd{margin:0;padding:10px 0}dt{color:#566b89}dd{font-weight:700}dl .row{border-bottom:1px solid #e0e9f5}#details img{width:100%;max-height:36vh;object-fit:contain;border-radius:10px;margin-top:12px;background:#edf3fb}
+.big{position:fixed;inset:4%;z-index:10;box-shadow:0 0 0 200vmax #10274699}
+.big .floorWrap{min-height:0}
+.big #floor{height:100%}
+.counter{background:#eef3fa;padding:2px 8px;border-radius:8px;font-size:13px;color:#62738c}
+@media(max-width:850px){.columns{grid-template-columns:1fr;gap:16px}nav,main{width:min(94%,620px)}
+.pad{padding:18px}
+.intro{margin:24px 0 19px}
+.intro h1{font-size:26px}
+.intro p{font-size:14px}
+.drop{min-height:220px;margin:12px 0 16px}
+.history{margin-top:16px}
+.floorWrap{min-height:285px}
+.art{height:114px}
+.status{font-size:12px}
+.intro{position:relative}
+.status{position:absolute;right:0;top:12px}nav{height:65px}
+.brand{font-size:16px;gap:7px}
+.brand svg{width:32px}
+.brand b{font-size:11px}
+.privacy{margin-top:14px}
+.tools{bottom:9px;right:9px}
+.legend{bottom:12px;left:12px}
+.foot{margin-bottom:26px}}
+@media(max-width:500px){nav,main{width:92%}h2{font-size:17px}
+.drop{min-height:202px}
+.pad{padding:15px}
+.art{height:103px}
+.drop h3{font-size:17px}
+.drop p{font-size:13px}
+.buttons button{padding:10px 4px;height:48px}
+.intro p{max-width:98%}
+.floorWrap{min-height:243px;margin:12px 0}
+.info p{font-size:13px}
+.info{gap:9px}
+.info b{font-size:16px}
+.history .quiet{font-size:13px}
+.big{inset:3%}
+.record{gap:10px}
+.record span{font-size:13px}
+.privacy{font-size:12px}
+.sub{font-size:12px}
+.brand b{display:none}
+.foot{font-size:12px}
+.badge{top:10px;left:10px}}
+@media(max-width:355px){.status{display:none}
+.brand{font-size:14px}}
+@media(min-width:851px) and (max-height:760px){
+nav{height:56px}
+.intro{margin:15px 0}
+.intro h1{font-size:26px}
+.intro p{margin-top:3px;font-size:14px}
+.pad{padding:15px 18px}
+.floorWrap{min-height:234px;margin:10px 0}
+.drop{min-height:182px;margin:11px 0}
+.art{height:104px}
+.privacy{margin-top:10px}
+.buttons button{height:44px}
+.history{margin-top:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><nav><div class="brand"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="13" fill="#2066ed"/><path d="M9 16v-3a4 4 0 0 1 4-4h4m8 0h4a4 4 0 0 1 4 4v3m0 10v3a4 4 0 0 1-4 4h-4m-8 0h-4a4 4 0 0 1-4-4v-3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path fill="white" d="M21 31c-4-5-8-8.4-8-13a8 8 0 0 1 16 0c0 4.6-4 8-8 13"/><circle cx="21" cy="18" r="3.3" fill="#2066ed"/></svg><div>ZERO<span>-BEACON</span></div><b>V2</b></div><button id="help">~book~拍攝指南</button></nav></header>
+<main>
+<section class="intro row"><div><h1>校園影像定位</h1><p class="muted">拍下走廊，看看你在教學大樓的哪個位置。</p></div><span id="ready" class="status">載入地圖中</span></section>
+<div class="columns">
+<section class="panel photo pad">
+<div class="row top"><h2>~scan~照片定位</h2><span class="sub">單張測試</span></div>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="選擇走廊照片">
+<svg class="art" viewBox="0 0 218 142" aria-hidden="true">
+<defs><linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#76b2ff"/><stop offset="1" stop-color="#1857e8"/></linearGradient><linearGradient id="lens" x2="1" y2="1"><stop stop-color="#2256cf"/><stop offset="1" stop-color="#062980"/></linearGradient><filter id="ds"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#174fcf" flood-opacity=".24"/></filter></defs>
+<circle cx="109" cy="73" r="65" fill="#e7f0ff"/><circle cx="109" cy="73" r="52" fill="#d8e8ff"/>
+<g fill="none" stroke="#76a7f9" stroke-width="3.2" stroke-linecap="round"><path d="M45 46V35q0-8 8-8h12M153 27h12q8 0 8 8v11M45 97v11q0 8 8 8h12m88 0h12q8 0 8-8V97"/></g>
+<g filter="url(#ds)" transform="rotate(-7 109 72)"><path d="M65 58q0-10 10-10h13l6-9h29l7 9h13q10 0 10 10v36q0 10-10 10H75q-10 0-10-10Z" fill="#2057db"/><path d="M65 55q0-10 10-10h13l4-7q1-3 5-3h23q4 0 6 3l4 7h13q10 0 10 10v35q0 10-10 10H75q-10 0-10-10Z" fill="url(#glass)"/><circle cx="109" cy="72" r="24" fill="#1753d3"/><circle cx="109" cy="70" r="22" fill="white"/><circle cx="109" cy="70" r="17" fill="url(#lens)"/><circle cx="109" cy="70" r="11" fill="#468bf9"/><circle cx="109" cy="70" r="7.5" fill="#173eaf"/><circle cx="104" cy="65" r="4.5" fill="#e5f7ff"/><rect x="134" y="52" width="11" height="6" rx="3" fill="white"/></g><path d="M184 45l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM38 78l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#76a8ff"/></svg>
+<h3 id="dropTitle">拖曳照片到這裡</h3><p>JPG、PNG、WebP 或裝置支援的 HEIC</p>
+<div class="preview" id="preview" hidden><img id="shot" alt="選取的照片"><span class="tag" id="tag"></span><button id="clear" aria-label="移除照片">~x~</button></div>
+</div>
+<div class="buttons"><button class="primary" id="camera">~camera~拍照定位</button><button id="choose">~image~上傳照片</button></div>
+<div class="privacy">~shield~照片只在你的裝置上處理，不會上傳至伺服器</div>
+<input type="file" id="input" accept="image/*,.heic,.heif" hidden><input type="file" id="capture" accept="image/*" capture="environment" hidden>
+</section>
+<section class="panel viewer pad" id="viewer">
+<div class="top row"><h2>~map~樓層地圖</h2><div class="switch"><button id="three" class="on" aria-pressed="true">3D</button><button id="two" aria-pressed="false">2D</button></div></div>
+<div class="floorWrap"><svg id="floor" role="img" aria-label="二樓環狀走廊示意圖"></svg><div class="badge"><strong>2F</strong> 教學大樓</div>
+<div class="legend">建圖走廊</div>
+<div class="tools"><button id="plus" aria-label="放大">~plus~</button><button id="minus" aria-label="縮小">~minus~</button><button id="expand" aria-label="展開地圖">~expand~</button></div></div>
+<div class="info" id="info" role="status"><div id="infoIcon">~target~</div><div><b id="state">等待定位</b><p id="message">選擇照片後，定位結果會顯示在地圖上。</p></div><button id="more" hidden>數據</button></div>
+</section></div>
+<section class="panel history pad"><div class="row"><h2>~history~測試紀錄 <span class="counter" id="count">0</span></h2><div id="actions" hidden><button class="quiet" id="csv">~download~匯出</button><button class="quiet" id="wipe">清除</button></div></div><div id="records"></div></section>
+<div class="foot">ZERO-BEACON V2　·　樓層圖為示意，僅支援已建圖的二樓走廊</div>
+</main>
+<dialog id="guide"><div class="row"><h2>~book~拍攝指南</h2><button class="quiet close" aria-label="關閉">~x~</button></div>
+<p><b>站在教學大樓二樓</b><br>沿走廊斜拍，讓近處的門框和遠處的轉角同時入鏡。公告欄、窗台、樓梯都能幫助辨識。</p>
+<p><b>保留完整畫面</b><br>優先使用 1× 主鏡頭，拿穩手機，避免數位變焦。盡量避開人臉、強烈反光和整片重複的磁磚。</p>
+<p><b>判讀結果</b><br>A 到 D 是四個轉角，A 為原點。橘色點是估計的拍攝位置，房間與中庭只供示意。特徵不足會退回，請換個角度重拍。</p>
+<p>照片和最近 30 筆紀錄只暫存在本頁，重整後即清除。</p><button class="primary close">開始測試</button></dialog>
+<dialog id="webcam"><div class="row"><h2>~camera~拍照定位</h2><button class="quiet close" aria-label="關閉">~x~</button></div><video playsinline muted autoplay id="live"></video><button class="primary" id="snap">~camera~拍攝並定位</button></dialog>
+<dialog id="details"><div class="row"><h2>~scan~定位數據</h2><button class="quiet close" aria-label="關閉">~x~</button></div><img id="annotated" alt="照片與幾何驗證內點"><dl id="metrics"></dl><p class="sub">綠點是通過幾何驗證的配對。至少需要 18 個內點、內點占比 30% 和 5% 畫面覆蓋率。像素誤差無法直接換算成實際距離。</p></dialog>
+<script id="database" type="application/octet-stream">__DB__</script><script id="algorithm" type="text/plain">__VISION__</script>
+<script>__MAP__
+__APP__</script></body></html>
